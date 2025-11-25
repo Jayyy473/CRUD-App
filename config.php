@@ -6,7 +6,7 @@ define('DB_PASSWORD', 'AVNS_ttME4P816txlP2F5mVY');
 define('DB_NAME', 'CRUD');
 
 // Path to Aiven CA certificate (download this from your Aiven console)
-define('DB_SSL_CA', __DIR__ . '/ca.pem');
+define('DB_SSL_CA', __DIR__ . '/ca(1).pem');
 
 // Establish connection
 $link = mysqli_init();
@@ -29,3 +29,4 @@ if (!mysqli_real_connect(
 echo "Connected successfully with SSL!";
 
 ?>
+
