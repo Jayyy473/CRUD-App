@@ -2,7 +2,7 @@
 
 // Aiven MySQL connection settings
 define('DB_SERVER', 'mysql-273006ce-tamcc.k.aivencloud.com');
-define('DB_PORT', 17199);  // Replace with your actual port number
+define('DB_PORT', 17199);
 define('DB_USERNAME', 'avnadmin');
 define('DB_PASSWORD', 'AVNS_ttME4P816txlP2F5mVY');
 define('DB_NAME', 'CRUD');
