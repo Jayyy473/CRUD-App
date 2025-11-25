@@ -1,27 +1,24 @@
 <?php
+// Get Aiven connection settings from Render environment variables
+$host = getenv('Aiven_Host');
+$port = getenv('Aiven_Port');
+$username = getenv('Aiven_User');
+$password = getenv('Aiven_Pass');
+$dbname = getenv('Aiven_DB');
+$ssl_ca = __DIR__ . '/ca.pem';
 
-// Aiven MySQL connection settings
-define('DB_SERVER', 'mysql-273006ce-tamcc.k.aivencloud.com');
-define('DB_PORT', 17199);
-define('DB_USERNAME', 'avnadmin');
-define('DB_PASSWORD', 'AVNS_ttME4P816txlP2F5mVY');
-define('DB_NAME', 'CRUD');
-
-// Path to Aiven CA certificate (download this from your Aiven console)
-define('DB_SSL_CA', __DIR__ . '\ca.pem');
-
-// Establish connection
+// Initialize MySQL connection
 $link = mysqli_init();
+mysqli_ssl_set($link, NULL, NULL, $ssl_ca, NULL, NULL);
 
-mysqli_ssl_set($link, NULL, NULL, DB_SSL_CA, NULL, NULL);
-
+// Connect using SSL
 if (!mysqli_real_connect(
         $link,
-        DB_SERVER,
-        DB_USERNAME,
-        DB_PASSWORD,
-        DB_NAME,
-        DB_PORT,
+        $host,
+        $username,
+        $password,
+        $dbname,
+        $port,
         NULL,
         MYSQLI_CLIENT_SSL
     )) {
