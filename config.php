@@ -1,12 +1,14 @@
 <?php
+
+// Aiven MySQL connection settings
 define('DB_SERVER', 'mysql-273006ce-tamcc.k.aivencloud.com');
-define('DB_PORT', 17199);
+define('DB_PORT', 17199);  // Replace with your actual port number
 define('DB_USERNAME', 'avnadmin');
 define('DB_PASSWORD', 'AVNS_ttME4P816txlP2F5mVY');
 define('DB_NAME', 'CRUD');
 
 // Path to Aiven CA certificate (download this from your Aiven console)
-define('DB_SSL_CA', __DIR__ . '/ca(1).pem');
+define('DB_SSL_CA', __DIR__ . '\ca.pem');
 
 // Establish connection
 $link = mysqli_init();
@@ -24,9 +26,4 @@ if (!mysqli_real_connect(
         MYSQLI_CLIENT_SSL
     )) {
     die("ERROR: Could not connect. " . mysqli_connect_error());
-}
-
-echo "Connected successfully with SSL!";
-
-?>
-
+}?>
